@@ -9,14 +9,14 @@ export default {
     extend: {
       colors: {
         matrix: {
-          dark: '#0a0a0c',
-          card: '#121216',
-          border: '#1f1f27',
-          primary: '#00f0ff',
-          secondary: '#7000ff',
-          accent: '#ff0055',
-          text: '#e0e0e0',
-          muted: '#8a8a93'
+          dark: 'var(--matrix-dark)',
+          card: 'var(--matrix-card)',
+          border: 'var(--matrix-border)',
+          primary: 'var(--matrix-primary)',
+          secondary: 'var(--matrix-secondary)',
+          accent: 'var(--matrix-accent)',
+          text: 'var(--matrix-text)',
+          muted: 'var(--matrix-muted)'
         }
       },
       fontFamily: {
