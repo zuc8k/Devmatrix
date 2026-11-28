@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-matrix-dark text-matrix-text font-sans antialiased selection:bg-matrix-primary selection:text-matrix-dark;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar for Webkit */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0a0a0c; 
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #1f1f27; 
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a2a35; 
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-matrix-card/80 backdrop-blur-md border border-matrix-border rounded-xl shadow-lg;
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  }
+}
