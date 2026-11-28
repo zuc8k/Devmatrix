@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import Search from './pages/Search';
 import Compare from './pages/Compare';
 import LibraryDetails from './pages/LibraryDetails';
+import Favorites from './pages/Favorites';
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route index element={<Home />} />
         <Route path="search" element={<Search />} />
         <Route path="compare" element={<Compare />} />
+        <Route path="favorites" element={<Favorites />} />
         <Route path="library/:id" element={<LibraryDetails />} />
       </Route>
     </Routes>
