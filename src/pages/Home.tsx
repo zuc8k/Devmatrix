@@ -1,7 +1,9 @@
 import { Database, GitBranch, Users, Activity } from 'lucide-react';
 import { StatCard } from '../components/dashboard/StatCard';
 import { TrendingList } from '../components/dashboard/TrendingList';
-import { Card } from '../components/ui/Card';
+import { EcosystemChart } from '../components/dashboard/EcosystemChart';
+import { LanguageChart } from '../components/dashboard/LanguageChart';
+import { CategoryChart } from '../components/dashboard/CategoryChart';
 
 const Home = () => {
   return (
@@ -23,52 +25,26 @@ const Home = () => {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-        <StatCard 
-          title="Total Libraries" 
-          value="12,450" 
-          icon={Database} 
-          trend={{ value: '+12%', isPositive: true }} 
-        />
-        <StatCard 
-          title="Tracked Repos" 
-          value="8,230" 
-          icon={GitBranch} 
-          trend={{ value: '+5%', isPositive: true }} 
-        />
-        <StatCard 
-          title="Active Contributors" 
-          value="45.2k" 
-          icon={Users} 
-          trend={{ value: '+18%', isPositive: true }} 
-        />
-        <StatCard 
-          title="API Requests (24h)" 
-          value="1.2M" 
-          icon={Activity} 
-          trend={{ value: '-2%', isPositive: false }} 
-        />
+        <StatCard title="Total Libraries" value="12,450" icon={Database} trend={{ value: '+12%', isPositive: true }} />
+        <StatCard title="Tracked Repos" value="8,230" icon={GitBranch} trend={{ value: '+5%', isPositive: true }} />
+        <StatCard title="Active Contributors" value="45.2k" icon={Users} trend={{ value: '+18%', isPositive: true }} />
+        <StatCard title="API Requests (24h)" value="1.2M" icon={Activity} trend={{ value: '-2%', isPositive: false }} />
       </div>
 
-      {/* Main Content Grid */}
+      {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-        {/* Chart Placeholder */}
-        <Card className="lg:col-span-2 flex flex-col min-h-[400px]">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-white">Ecosystem Activity</h3>
-            <select className="bg-matrix-dark border border-matrix-border rounded-md text-sm px-2 py-1 text-matrix-muted focus:outline-none">
-              <option>Last 7 days</option>
-              <option>Last 30 days</option>
-            </select>
-          </div>
-          <div className="flex-1 flex items-center justify-center border-2 border-dashed border-matrix-border rounded-lg">
-            <p className="text-matrix-muted text-sm">Advanced Analytics Charts (Recharts) will be implemented in Part 7.</p>
-          </div>
-        </Card>
-
-        {/* Trending List */}
+        <div className="lg:col-span-2">
+          <EcosystemChart />
+        </div>
         <div className="lg:col-span-1">
           <TrendingList />
         </div>
+      </div>
+
+      {/* Lower Charts Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <LanguageChart />
+        <CategoryChart />
       </div>
     </div>
   );
