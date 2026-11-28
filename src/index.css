@@ -3,38 +3,59 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Dark Theme (Default) */
+    --matrix-dark: #0a0a0c;
+    --matrix-card: #121216;
+    --matrix-border: #1f1f27;
+    --matrix-primary: #00f0ff;
+    --matrix-secondary: #7000ff;
+    --matrix-accent: #ff0055;
+    --matrix-text: #e0e0e0;
+    --matrix-muted: #8a8a93;
+  }
+
+  .light {
+    /* Light Theme */
+    --matrix-dark: #f4f4f5;
+    --matrix-card: #ffffff;
+    --matrix-border: #e4e4e7;
+    --matrix-primary: #0088cc;
+    --matrix-secondary: #6b21a8;
+    --matrix-accent: #e11d48;
+    --matrix-text: #18181b;
+    --matrix-muted: #71717a;
+  }
+
   body {
     @apply bg-matrix-dark text-matrix-text font-sans antialiased selection:bg-matrix-primary selection:text-matrix-dark;
     margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Custom Scrollbar for Webkit */
+  /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
-  
   ::-webkit-scrollbar-track {
-    background: #0a0a0c; 
+    background: var(--matrix-dark); 
   }
-  
   ::-webkit-scrollbar-thumb {
-    background: #1f1f27; 
+    background: var(--matrix-border); 
     border-radius: 4px;
   }
-  
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a2a35; 
+    background: var(--matrix-muted); 
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply bg-matrix-card/80 backdrop-blur-md border border-matrix-border rounded-xl shadow-lg;
+    @apply bg-matrix-card/80 backdrop-blur-md border border-matrix-border rounded-xl shadow-lg transition-colors duration-300;
   }
-  
   .neon-text {
     text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
   }
